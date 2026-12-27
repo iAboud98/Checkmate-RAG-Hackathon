@@ -19,7 +19,16 @@ cp .env.example .env
 ```
 Then set `OPENAI_API_KEY` and `AUTH_USERS` in `.env` (make a login with `.venv/bin/python scripts/hash_password.py`; the password is stored only as a salted hash). `AUTH_ENABLED=false` skips logins for a quick local look.
 
-Build everything from the organizers' zip (about 5 minutes, embedding cost well under $1):
+The imported documents, study plan, FAQ and source guide are already in the repo, so you only need to build the search index (about 5 minutes, embedding cost well under $1) and start the app:
+
+```bash
+.venv/bin/python -m src.ingest.build_index
+```
+```bash
+.venv/bin/streamlit run app/Home.py
+```
+
+**Regenerating the data (optional).** This needs the organizers' dataset zip, which is not in the repo. Run the first two commands before building the index, and the third after it:
 
 ```bash
 .venv/bin/python scripts/import_dataset.py path/to/documents_dataset.zip
@@ -28,16 +37,8 @@ Build everything from the organizers' zip (about 5 minutes, embedding cost well 
 .venv/bin/python scripts/parse_study_plan.py
 ```
 ```bash
-.venv/bin/python -m src.ingest.build_index
-```
-```bash
 .venv/bin/python scripts/build_source_guide.py && .venv/bin/python scripts/build_faq.py
 ```
-```bash
-.venv/bin/streamlit run app/Home.py
-```
-
-`data/plans/computer_engineering.json`, `data/faq.json` and `data/source_guide.json` are committed, so steps 2 and 4 can be skipped.
 
 ---
 
@@ -65,7 +66,7 @@ From the organizers' zip (1,005 files) we import **student-facing** documents on
 | Articles past the tenth (`المادة الحادية عشرة: التحذير الأكاديمي`) weren't detected, so they merged into article 10 | Heading pattern extended to all ordinals (colon required). Bachelor regulations went from 11 to 17 sections. |
 | PyMuPDF's optional ONNX layout model segfaulted on the EE plan | `find_tables(use_layout=False)`: line-based table detection is enough for ruled tables. |
 | One scanned PDF (no text layer) | Detected automatically, OCR with Tesseract `ara+eng`. |
-| Study plan as structured data | `scripts/parse_study_plan.py` reads the plan table (pp. 5-7) and the English "Prerequisite:" lines: 50 courses, **138 hours, every requirement total matches the plan's page 1**. 6 courses are flagged `needs_review` (their prerequisite line couldn't be read) instead of guessed. |
+| Study plan as structured data | `scripts/parse_study_plan.py` reads the plan table (pp. 5-7) and the English "Prerequisite:" lines: 50 courses, **138 hours, every requirement total matches the plan's page 1**. 5 courses are flagged `needs_review` (their prerequisite line couldn't be read) instead of guessed. |
 
 ## Architecture
 
@@ -116,7 +117,7 @@ From the organizers' zip (1,005 files) we import **student-facing** documents on
 
 ## Evaluation
 
-16 questions written before tuning (`eval/questions.jsonl`): 7 lookups, 2 dialect, 2 table/course-code, 1 version conflict, 1 multi-turn, 1 OCR document, 3 out-of-scope (one sounds on-topic). LLM judge = `gpt-5.4-mini`.
+16 questions written before tuning (`eval/questions.jsonl`): 6 lookups, 2 dialect, 2 table/course-code, 1 version conflict, 1 multi-turn, 1 OCR document, 3 out-of-scope (one sounds on-topic). LLM judge = `gpt-5.4-mini`.
 
 | Setup | Hit@4 | Precision@4 | Refusal acc. | Correct | Faithful | Cited | Avg time | Tokens/answer |
 |---|---|---|---|---|---|---|---|---|

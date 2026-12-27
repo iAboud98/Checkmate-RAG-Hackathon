@@ -7,9 +7,11 @@ A complete walkthrough of `template/`: every technology, every file, every desig
 
 ---
 
-## 0. Where things stand right now (read first)
+## 0. Status when this was written (historical)
 
-The template is a **working, tested RAG system**, but it is still configured for the **fictional example company** ("شركة الأفق للبرمجيات"). It has **not been switched to Birzeit yet**:
+> **Update:** this walkthrough was written before the switch to Birzeit University. The switch was completed during the hackathon, so the table below, the example-company settings and the example eval results are out of date. For the final system and numbers, see [`template/README.md`](../template/README.md).
+
+At that point the template was a **working, tested RAG system**, but still configured for the **fictional example company** ("شركة الأفق للبرمجيات"). It had **not been switched to Birzeit yet**:
 
 | Item | Current value | Needs to become |
 |---|---|---|

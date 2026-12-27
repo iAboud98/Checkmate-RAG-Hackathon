@@ -30,7 +30,7 @@ def _edit(user: dict, plan: dict, passed: set[str]) -> None:
             label = f"{c['code']} · {c['name_en']} ({c['credits']})"
             if cols[i % 3].checkbox(label, value=c["code"] in passed, key=f"pc-{c['code']}"):
                 chosen.add(c["code"])
-    if st.button("💾 حفظ", type="primary", use_container_width=True):
+    if st.button("💾 حفظ", type="primary", width="stretch"):
         db.set_passed(user["username"], PROGRAM, chosen)
         st.rerun()
 
@@ -56,7 +56,7 @@ def render(user: dict) -> dict | None:
             st.markdown("**تستطيع تسجيلها الآن:**")
             st.markdown(" ".join(f'<span class="cm-badge code" title="{html.escape(c["name_en"])}">{c["code"]}</span>'
                                  for c in eligible), unsafe_allow_html=True)
-        if st.button("✏️ تعديل مساقاتي", use_container_width=True):
+        if st.button("✏️ تعديل مساقاتي", width="stretch"):
             _edit(user, plan, passed)
         use = st.toggle("استخدم خطتي في الإجابات", value=True,
                         help="يضيف ملفك الدراسي كمصدر عند الأسئلة الشخصية مثل: شو ضايلي؟ بقدر آخذ ENCS3350؟")

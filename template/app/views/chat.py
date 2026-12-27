@@ -18,13 +18,13 @@ from views import tracker
 
 def _sidebar(user: dict) -> tuple[bool, bool]:
     with st.sidebar:
-        if st.button("➕ محادثة جديدة", use_container_width=True):
+        if st.button("➕ محادثة جديدة", width="stretch"):
             st.session_state.conv_id = None
             st.rerun()
         st.subheader("المحادثات السابقة")
         for conv in db.list_conversations(user["username"]):
             label = ("▶ " if conv["id"] == st.session_state.conv_id else "") + conv["title"]
-            if st.button(label, key=conv["id"], use_container_width=True):
+            if st.button(label, key=conv["id"], width="stretch"):
                 st.session_state.conv_id = conv["id"]
                 st.rerun()
         with st.expander("⚙️ إعدادات للتجربة"):
@@ -81,7 +81,7 @@ def render(user: dict) -> None:
             st.caption(domain.APP_SUBTITLE)
             cols = st.columns(2)
             for i, q in enumerate(domain.EXAMPLE_QUESTIONS):
-                if cols[i % 2].button(q, key=f"ex-{i}", use_container_width=True):
+                if cols[i % 2].button(q, key=f"ex-{i}", width="stretch"):
                     st.session_state.pending = q
                     st.rerun()
 

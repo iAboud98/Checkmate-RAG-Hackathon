@@ -41,9 +41,9 @@ st.caption("مجمّعة حسب جملة البحث بعد إعادة الصيا
 counts = Counter(normalize_arabic(a["search_query"] or a["question"]) for a in answers)
 examples = {normalize_arabic(a["search_query"] or a["question"]): a["question"] for a in answers}
 st.dataframe([{"السؤال": examples[k], "العدد": n} for k, n in counts.most_common(10)], hide_index=True,
-             use_container_width=True)
+             width="stretch")
 
 st.subheader("أسئلة بلا إجابة (فجوات في المحتوى)")
 st.caption("ما يسأله المستخدمون ولا تغطيه المستندات: أضف وثائق تغطيه.")
 refused = [{"السؤال": a["question"], "الوقت": a["created_at"]} for a in answers if a["refused"]]
-st.dataframe(refused or [{"السؤال": "—", "الوقت": ""}], hide_index=True, use_container_width=True)
+st.dataframe(refused or [{"السؤال": "—", "الوقت": ""}], hide_index=True, width="stretch")

@@ -86,7 +86,7 @@ demo/
 ## Part 2: Run it
 
 ```bash
-cd "/Users/aboudfialah/Desktop/RAG Hackathon/demo"
+cd demo
 ```
 
 First time only: create the environment and install packages (`uv` is already installed on this Mac).

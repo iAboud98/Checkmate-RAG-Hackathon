@@ -149,7 +149,7 @@ def landing() -> None:
                      unsafe_allow_html=True)
     st.write("")
     _, mid, _ = st.columns([1, 1, 1])
-    if mid.button("ابدأ الآن ←", type="primary", use_container_width=True):
+    if mid.button("ابدأ الآن ←", type="primary", width="stretch"):
         st.session_state.started = True
         st.rerun()
     st.caption("فريق Checkmate · هاكاثون IEEE للـ RAG · " + domain.DISCLAIMER)
@@ -178,7 +178,7 @@ def require_login(role: str | None = None, show_landing: bool = False) -> dict:
             with st.form("login"):
                 username = st.text_input("اسم المستخدم")
                 password = st.text_input("كلمة المرور", type="password")
-                if st.form_submit_button("دخول", type="primary", use_container_width=True):
+                if st.form_submit_button("دخول", type="primary", width="stretch"):
                     user = authenticate(username, password)
                     if user:
                         st.session_state.user = user
@@ -241,7 +241,7 @@ def show_sources(sources: list[dict], cited: list[int] | None = None) -> None:
                 <b>{html.escape(s.get('doc_title') or '')}</b> · {html.escape(s.get('section_title') or '')}
                 · {page_label(s)}{link}{used}<br><span class="cm-muted">{html.escape(s.get('section_path') or '')}</span>
                 </div>""", unsafe_allow_html=True)
-            with st.popover("النص الكامل", use_container_width=False):
+            with st.popover("النص الكامل", width="content"):
                 st.text(s.get("text", ""))
 
 

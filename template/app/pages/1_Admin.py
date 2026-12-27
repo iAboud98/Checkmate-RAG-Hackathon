@@ -39,7 +39,7 @@ st.caption("الإصدار والتاريخ يحددان أي وثيقة هي ا
 rows = [{"file": p.name, "title": metadata.get(p.name, {}).get("title", p.stem),
          "version": metadata.get(p.name, {}).get("version", ""), "date": metadata.get(p.name, {}).get("date", ""),
          "ocr": bool(metadata.get(p.name, {}).get("ocr", False))} for p in docs]
-edited = st.data_editor(rows, hide_index=True, disabled=["file"], use_container_width=True, key="meta")
+edited = st.data_editor(rows, hide_index=True, disabled=["file"], width="stretch", key="meta")
 if st.button("💾 حفظ البيانات"):
     for row in edited:
         metadata[row["file"]] = {**metadata.get(row["file"], {}), **{k: row[k] for k in ("title", "version", "date", "ocr")}}
@@ -48,7 +48,7 @@ if st.button("💾 حفظ البيانات"):
 
 c1, c2 = st.columns(2)
 with c1:
-    if st.button("🔄 إعادة بناء الفهرس", type="primary", use_container_width=True):
+    if st.button("🔄 إعادة بناء الفهرس", type="primary", width="stretch"):
         with st.spinner("جاري القراءة والتقسيم والتضمين..."):
             try:
                 n = build_index(verbose=False)
@@ -58,7 +58,7 @@ with c1:
                 st.error(f"فشل البناء: {e}")
 with c2:
     to_delete = st.selectbox("حذف مستند", ["—"] + [p.name for p in docs])
-    if to_delete != "—" and st.button(f"🗑️ حذف {to_delete}", use_container_width=True):
+    if to_delete != "—" and st.button(f"🗑️ حذف {to_delete}", width="stretch"):
         (DOCS_DIR / to_delete).unlink(missing_ok=True)
         metadata.pop(to_delete, None)
         save_metadata(DOCS_DIR, metadata)
